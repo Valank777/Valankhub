@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>VALANK HUB | OFICIAL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&family=Exo+2:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cyan: #00f3ff;
+            --pink: #ff007f;
+            --purple: #9b30ff;
+            --bg: #020308;
+            --bg2: #0a0d1a;
+            --glass: rgba(255,255,255,0.04);
+            --border: rgba(0,243,255,0.12);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            background: var(--bg);
+            color: #fff;
+            font-family: 'Exo 2', sans-serif;
+            margin: 0;
+            padding-bottom: 90px;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* GRID DE PARTÍCULAS NO BG */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                radial-gradient(circle at 20% 20%, rgba(155,48,255,0.07) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0,243,255,0.07) 0%, transparent 50%),
+                linear-gradient(rgba(0,243,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,243,255,0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        header {
+            position: relative;
+            padding: 28px 15px 22px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+            background: rgba(2,3,8,0.95);
+            backdrop-filter: blur(20px);
+            z-index: 10;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--cyan), var(--pink), transparent);
+        }
+
+        .v-logo {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: 6px;
+            color: #fff;
+            animation: glitch 3s infinite;
+            line-height: 1;
+        }
+
+        .v-logo span { color: var(--cyan); }
+
+        .v-tagline {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.6rem;
+            color: var(--cyan);
+            letter-spacing: 5px;
+            margin-top: 6px;
+            opacity: 0.5;
+        }
+
+        /* STATUS BAR */
+        .status-bar {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 10px;
+        }
+        .status-dot {
+            font-size: 0.6rem;
+            color: #555;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-family: 'Share Tech Mono', monospace;
+        }
+        .status-dot::before {
+            content: '';
+            width: 5px; height: 5px;
+            border-radius: 50%;
+            background: #1aff7a;
+            box-shadow: 0 0 6px #1aff7a;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+        @keyframes glitch {
+            0%,85%,100% { text-shadow: 0 0 15px var(--cyan), 0 0 30px rgba(0,243,255,0.3); transform: skew(0deg); }
+            86% { text-shadow: 3px 0 var(--pink), -3px 0 var(--cyan); transform: skew(-1deg) translateX(2px); }
+            88% { text-shadow: -3px 0 var(--pink), 3px 0 var(--cyan); transform: skew(1deg) translateX(-2px); }
+            90% { text-shadow: 0 0 15px var(--cyan); transform: skew(0deg); }
+        }
+
+        /* SEÇÕES */
+        .section { display: none; padding: 16px; animation: slideIn 0.35s ease; position: relative; z-index: 1; }
+        .active { display: block; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* CARDS */
+        .card {
+            background: var(--glass);
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 14px;
+            border: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0,243,255,0.3), transparent);
+        }
+
+        h3 {
+            font-family: 'Rajdhani', sans-serif;
+            color: var(--cyan);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin: 0 0 16px 0;
+            letter-spacing: 2px;
+            border-left: 3px solid var(--pink);
+            padding-left: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* BADGE NOVO */
+        .badge-new {
+            font-size: 0.55rem;
+            background: var(--pink);
+            color: #fff;
+            padding: 2px 6px;
+            border-radius: 4px;
+            letter-spacing: 1px;
+            animation: pulse 1.5s infinite;
+        }
+
+        /* CODIGUIN */
+        .code-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0,0,0,0.6);
+            padding: 16px 18px;
+            border-radius: 12px;
+            border: 1px dashed rgba(0,243,255,0.4);
+            margin-bottom: 10px;
+            transition: border-color 0.2s;
+        }
+        .code-box:hover { border-color: var(--cyan); }
+        .code-text {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.05rem;
+            color: #fff;
+            letter-spacing: 2px;
+        }
+        .code-validity {
+            font-size: 0.6rem;
+            color: #555;
+            font-family: 'Share Tech Mono', monospace;
+            margin-top: 3px;
+        }
+        .btn-resgatar {
+            color: var(--cyan);
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            padding: 8px 14px;
+            border: 1px solid rgba(0,243,255,0.3);
+            border-radius: 8px;
+            white-space: nowrap;
+            transition: all 0.2s;
+            background: rgba(0,243,255,0.05);
+        }
+        .btn-resgatar:hover { background: rgba(0,243,255,0.15); border-color: var(--cyan); }
+
+        /* NOTÍCIAS */
+        .news-box {
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            padding: 16px 0;
+        }
+        .news-box:last-child { border: none; padding-bottom: 0; }
+        .news-box:first-child { padding-top: 0; }
+
+        .news-tag {
+            display: inline-block;
+            font-size: 0.55rem;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            letter-spacing: 2px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+        .tag-hot { background: rgba(255,0,127,0.2); color: var(--pink); border: 1px solid rgba(255,0,127,0.3); }
+        .tag-leak { background: rgba(155,48,255,0.2); color: var(--purple); border: 1px solid rgba(155,48,255,0.3); }
+        .tag-oficial { background: rgba(0,243,255,0.1); color: var(--cyan); border: 1px solid rgba(0,243,255,0.2); }
+        .tag-ban { background: rgba(255,60,60,0.2); color: #ff5555; border: 1px solid rgba(255,60,60,0.3); }
+
+        .news-title {
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: block;
+            margin-bottom: 6px;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.5px;
+        }
+        .news-box p {
+            font-size: 0.82rem;
+            color: #888;
+            line-height: 1.65;
+            margin: 0;
+        }
+
+        /* GRID SENSI */
+        .sensi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+        .sensi-item {
+            background: rgba(0,0,0,0.5);
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(0,243,255,0.15);
+            text-align: center;
+            transition: border-color 0.2s;
+        }
+        .sensi-item:hover { border-color: rgba(0,243,255,0.4); }
+        .sensi-item span {
+            display: block;
+            font-size: 0.58rem;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            font-family: 'Share Tech Mono', monospace;
+        }
+        .sensi-item b {
+            color: var(--cyan);
+            font-size: 1.4rem;
+            font-family: 'Share Tech Mono', monospace;
+            text-shadow: 0 0 8px rgba(0,243,255,0.5);
+        }
+
+        /* BOTÕES */
+        .btn-action {
+            background: linear-gradient(135deg, var(--pink), #6600aa);
+            color: #fff;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            width: 100%;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-action::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(255,255,255,0);
+            transition: background 0.2s;
+        }
+        .btn-action:hover::after { background: rgba(255,255,255,0.08); }
+        .btn-action:active { transform: scale(0.98); }
+
+        input, select {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid #1a1a2e;
+            color: #fff;
+            border-radius: 10px;
+            box-sizing: border-box;
+            margin-bottom: 12px;
+            outline: none;
+            font-family: 'Exo 2', sans-serif;
+            font-size: 0.9rem;
+            transition: border-color 0.2s;
+        }
+        input:focus, select:focus { border-color: rgba(0,243,255,0.4); }
+        select option { background: #0a0d1a; }
+
+        /* LISTA DE NICKS */
+        .list-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 13px 14px;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            transition: background 0.15s;
+            border-radius: 8px;
+        }
+        .list-row:hover { background: rgba(255,255,255,0.03); }
+        .list-row:last-child { border: none; }
+        .nick-text { font-family: 'Share Tech Mono', monospace; font-size: 0.88rem; color: #ddd; }
+        .copy-tag {
+            color: var(--cyan);
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 1px;
+            padding: 5px 10px;
+            border: 1px solid rgba(0,243,255,0.2);
+            border-radius: 6px;
+            transition: all 0.2s;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .copy-tag:hover { background: rgba(0,243,255,0.1); border-color: var(--cyan); }
+
+        /* GUILDA DROPDOWN */
+        .drop-content {
+            display: none;
+            max-height: 260px;
+            overflow-y: auto;
+            background: rgba(0,0,0,0.8);
+            border-radius: 10px;
+            margin-top: 8px;
+            border: 1px solid #111;
+        }
+        .drop-content::-webkit-scrollbar { width: 3px; }
+        .drop-content::-webkit-scrollbar-track { background: transparent; }
+        .drop-content::-webkit-scrollbar-thumb { background: rgba(0,243,255,0.3); border-radius: 3px; }
+        .show { display: block; }
+
+        /* TOAST */
+        #toast {
+            visibility: hidden;
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--cyan);
+            color: #000;
+            padding: 11px 24px;
+            border-radius: 30px;
+            font-weight: 900;
+            z-index: 9999;
+            box-shadow: 0 0 25px rgba(0,243,255,0.6);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+        #toast.show {
+            visibility: visible;
+            animation: toastPop 0.3s ease forwards;
+        }
+        @keyframes toastPop {
+            from { opacity:0; transform: translate(-50%, 15px) scale(0.9); }
+            to { opacity:1; transform: translate(-50%, 0) scale(1); }
+        }
+
+        /* NAVBAR */
+        nav {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            background: rgba(2,3,8,0.97);
+            display: flex;
+            justify-content: space-around;
+            padding: 14px 0 18px;
+            border-top: 1px solid rgba(0,243,255,0.15);
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+        }
+
+        nav::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0,243,255,0.4), rgba(255,0,127,0.4), transparent);
+        }
+
+        .nav-link {
+            color: #333;
+            font-size: 0.6rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 2px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+        }
+        .nav-icon { font-size: 1.1rem; line-height: 1; }
+        .nav-link.active-nav { color: var(--cyan); text-shadow: 0 0 12px var(--cyan); }
+        .nav-link.active-nav .nav-icon { filter: drop-shadow(0 0 4px var(--cyan)); }
+
+        /* ====== IA STYLES ====== */
+        .ia-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+        .ia-tab {
+            flex: 1; min-width: 80px;
+            padding: 9px 6px;
+            border-radius: 10px;
+            border: 1px solid #1a1a2e;
+            background: rgba(0,0,0,0.4);
+            color: #555;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+        }
+        .ia-tab.active { border-color: rgba(0,243,255,0.4); color: var(--cyan); background: rgba(0,243,255,0.07); }
+        .ia-panel { display: none; }
+        .ia-panel.active { display: block; }
+
+        .ai-output {
+            background: rgba(0,0,0,0.5);
+            border: 1px solid rgba(0,243,255,0.15);
+            border-radius: 12px;
+            padding: 16px;
+            min-height: 80px;
+            font-size: 0.85rem;
+            color: #aaa;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            word-break: break-word;
+            margin-top: 12px;
+        }
+        .ai-output.loading { color: var(--cyan); animation: pulse 1s infinite; }
+        .ai-output b { color: var(--cyan); font-family: 'Rajdhani', sans-serif; }
+
+        /* CHAT */
+        .chat-messages {
+            background: rgba(0,0,0,0.4);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px;
+            height: 260px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .chat-messages::-webkit-scrollbar { width: 3px; }
+        .chat-messages::-webkit-scrollbar-thumb { background: rgba(0,243,255,0.3); border-radius: 3px; }
+        .msg { max-width: 85%; padding: 10px 14px; border-radius: 12px; font-size: 0.83rem; line-height: 1.6; }
+        .msg.user { align-self: flex-end; background: rgba(155,48,255,0.2); border: 1px solid rgba(155,48,255,0.3); color: #ddd; }
+        .msg.ai { align-self: flex-start; background: rgba(0,243,255,0.07); border: 1px solid rgba(0,243,255,0.15); color: #bbb; }
+        .msg.ai b { color: var(--cyan); }
+        .chat-input-row { display: flex; gap: 8px; }
+        .chat-input-row input { margin: 0; flex: 1; }
+        .btn-send {
+            padding: 14px 18px;
+            background: linear-gradient(135deg, var(--cyan), var(--purple));
+            border: none; border-radius: 10px;
+            color: #000; font-weight: 900;
+            cursor: pointer; font-size: 1rem;
+            transition: opacity 0.2s;
+            flex-shrink: 0;
+        }
+        .btn-send:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+        .quick-tag {
+            font-size: 0.7rem; padding: 5px 10px;
+            border-radius: 20px; cursor: pointer;
+            border: 1px solid rgba(0,243,255,0.2);
+            color: var(--cyan); background: rgba(0,243,255,0.05);
+            font-family: 'Rajdhani', sans-serif; font-weight: 700;
+            transition: all 0.15s;
+        }
+        .quick-tag:hover { background: rgba(0,243,255,0.15); }
+
+        .coach-btn {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;
+        }
+        .coach-opt {
+            padding: 12px; border-radius: 10px;
+            border: 1px solid #1a1a2e; background: rgba(0,0,0,0.4);
+            color: #777; font-size: 0.75rem; font-weight: 700;
+            cursor: pointer; text-align: center;
+            font-family: 'Rajdhani', sans-serif; letter-spacing: 1px;
+            transition: all 0.2s;
+        }
+        .coach-opt.sel { border-color: var(--pink); color: var(--pink); background: rgba(255,0,127,0.07); }
+    
+        .weapon-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+        .weapon-row:last-child { border: none; }
+        .weapon-rank {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1rem;
+            color: var(--pink);
+            font-weight: 900;
+            min-width: 28px;
+        }
+        .weapon-bar-wrap { flex: 1; }
+        .weapon-name { font-size: 0.8rem; font-weight: 700; color: #ccc; margin-bottom: 4px; }
+        .weapon-bar {
+            height: 4px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, var(--cyan), var(--purple));
+            transition: width 1s ease;
+        }
+        .weapon-pct { font-size: 0.65rem; color: #555; font-family: 'Share Tech Mono', monospace; margin-top: 3px; }
+
+        /* SECÇÃO OB53 HIGHLIGHT */
+        .ob53-banner {
+            background: linear-gradient(135deg, rgba(155,48,255,0.15), rgba(0,243,255,0.08));
+            border: 1px solid rgba(155,48,255,0.3);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 14px;
+            text-align: center;
+        }
+        .ob53-banner .ob-title { font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--purple); letter-spacing: 2px; }
+        .ob53-banner .ob-date { font-size: 0.65rem; color: #666; font-family: 'Share Tech Mono', monospace; margin-top: 4px; }
+    </style>
+</head>
+<body>
+
+<div id="toast">Copiado!</div>
+
+<header>
+    <div class="v-logo">VALANK<span> HUB</span></div>
+    <div class="v-tagline">ELITE OPTIMIZER · OB53 READY</div>
+    <div class="status-bar">
+        <div class="status-dot">ONLINE</div>
+        <div class="status-dot">FF MARÇO 2026</div>
+    </div>
+</header>
+
+<!-- ====== ABA INÍCIO ====== -->
+<div id="news" class="section active">
+
+    <!-- BANNER OB53 -->
+    <div class="ob53-banner">
+        <div class="ob-title">⚡ ATUALIZAÇÃO OB53</div>
+        <div class="ob-date">ADVANCE SERVER: 20 MAR – 02 ABR 2026 · LANÇAMENTO: ABRIL 2026</div>
+    </div>
+
+    <!-- CODIGUIN -->
+    <div class="card" style="border-color: rgba(255,0,127,0.25);">
+        <h3>🎁 CODIGUINS ATIVOS</h3>
+
+        <div class="code-box">
+            <div>
+                <div class="code-text">FFMULTIADVANCE</div>
+                <div class="code-validity">Março 2026 · Recompensa surpresa</div>
+            </div>
+            <div class="btn-resgatar" onclick="copyRedeem('FFMULTIADVANCE')">RESGATAR ➔</div>
+        </div>
+
+        <div class="code-box">
+            <div>
+                <div class="code-text">X99TK56XDJ4X</div>
+                <div class="code-validity">Período limitado · Verifique validade</div>
+            </div>
+            <div class="btn-resgatar" onclick="copyRedeem('X99TK56XDJ4X')">RESGATAR ➔</div>
+        </div>
+
+        <p style="font-size:0.65rem; color:#444; margin:10px 0 0; font-family:'Share Tech Mono',monospace;">⚠ Códigos expiram rapidamente. Resgate imediatamente.</p>
+    </div>
+
+    <!-- NOTÍCIAS REAIS OB53 -->
+    <div class="card">
+        <h3>📡 BOLETIM FF · MARÇO 2026 <span class="badge-new">NOVO</span></h3>
+
+        <div class="news-box">
+            <span class="news-tag tag-leak">VAZAMENTO</span>
+            <b class="news-title">🐎 CAVALO: NOVO VEÍCULO NO OB53</b>
+            <p>O Advance Server OB53 confirmou um cavalo montável como novo veículo. Virá em 3 tipos diferentes com função "seguir" para acompanhar outros jogadores. Não será possível atirar enquanto montado — nova era na rotação do mapa.</p>
+        </div>
+
+        <div class="news-box">
+            <span class="news-tag tag-hot">HOT</span>
+            <b class="news-title">🌑 SKIN LENDÁRIA ECLIPSE · UNISSEX</b>
+            <p>A OB53 traz uma skin lendária com tema Eclipse em versão masculina e feminina, com efeito de transformação e animação de entrada exclusiva. Chega em Maio de 2026 via loja ou evento especial.</p>
+        </div>
+
+        <div class="news-box">
+            <span class="news-tag tag-oficial">OFICIAL</span>
+            <b class="news-title">🌊 EVENTO GLOBAL: BERMUDA INUNDADA</b>
+            <p>O mapa Bermuda passará por transformação dramática no evento "Bermuda Flood". Novo cenário aquático que promete alterar as dinâmicas de cobertura e rotação em todas as modalidades.</p>
+        </div>
+
+        <div class="news-box">
+            <span class="news-tag tag-oficial">OFICIAL</span>
+            <b class="news-title">🛡️ RANKED MAIS JUSTO NO OB53</b>
+            <p>Jogadores acima do rank Mestre só poderão enfrentar jogadores de patentes equivalentes. Mais tempo de matchmaking, porém partidas muito mais equilibradas no competitivo.</p>
+        </div>
+
+        <div class="news-box">
+            <span class="news-tag tag-ban">ANTI-HACK</span>
+            <b class="news-title">🚫 543 MIL CONTAS BANIDAS</b>
+            <p>A Garena baniu mais de 543 mil contas desde 26 de fevereiro em nova operação anti-hack. Se você usa qualquer tipo de mod ou cheat: apague agora.</p>
+        </div>
+    </div>
+
+    <!-- META ARMAS -->
+    <div class="card">
+        <h3>🔫 META DE ARMAS · 2026</h3>
+        <div id="metaArmas"></div>
+    </div>
+</div>
+
+<!-- ====== ABA NICKS ====== -->
+<div id="nicks" class="section">
+    <div class="card">
+        <h3>✒️ GERADOR TRYHARD</h3>
+        <input type="text" id="nickInput" placeholder="Digite seu nome..." oninput="genNicks()">
+        <div id="nickResults"></div>
+    </div>
+    <button class="btn-action" onclick="copyText('ㅤ', 'Espaço invisível copiado!')">Copiar Espaço Invisível</button>
+    <button class="btn-action" style="background:linear-gradient(135deg,#004488,#001133);" onclick="copyText('꧁༺ ༻꧂', 'Moldura copiada!')">Copiar Moldura ꧁༺ ༻꧂</button>
+</div>
+
+<!-- ====== ABA SENSI ====== -->
+<div id="sensi" class="section">
+    <div class="card">
+        <h3>🎯 SENSI ESCALA 200</h3>
+        <select id="devSel" onchange="loadSensi()">
+            <option value="">Escolha sua marca...</option>
+            <option value="ios">iPhone / iPad</option>
+            <option value="sam">Samsung Galaxy</option>
+            <option value="xia">Xiaomi / Poco</option>
+            <option value="mot">Motorola Edge</option>
+            <option value="rog">ASUS ROG Phone</option>
+            <option value="red">Redmi / Note</option>
+        </select>
+        <div id="sensiResult"></div>
+    </div>
+
+    <div class="card">
+        <h3>💡 DICAS DE SENSI</h3>
+        <div class="news-box">
+            <b class="news-title" style="color:#aaa; font-size:0.85rem;">Sempre teste no modo treino antes de rankear</b>
+            <p>Use o Campo de Tiro para ajustar até se sentir confortável. Pequenos ajustes de 2-3 pontos fazem muita diferença.</p>
+        </div>
+        <div class="news-box">
+            <b class="news-title" style="color:#aaa; font-size:0.85rem;">DPI alta = sensi mais baixa no jogo</b>
+            <p>Se seu dispositivo tem DPI alta, compense reduzindo levemente os valores de mira para não perder precisão.</p>
+        </div>
+    </div>
+</div>
+
+<!-- ====== ABA GUILDA ====== -->
+<div id="guilda" class="section">
+    <div class="card">
+        <h3>🛡️ GESTÃO DE GUILDA</h3>
+        <button class="btn-action" onclick="copyText('📢 AVISO: Treino hoje às 20h! Todos em call obrigatoriamente. Falta = kick.', 'Aviso copiado!')">📢 Copiar Aviso de Treino</button>
+        <button class="btn-action" style="background:linear-gradient(135deg,#004422,#002211);" onclick="copyText('🏆 BOOYAH! GG squad, dominamos o lobby. Quem fez mais kills hoje? Comenta aí 👊', 'Post de vitória copiado!')">🏆 Copiar Post de Vitória</button>
+
+        <div style="margin-top:6px; background:rgba(0,0,0,0.4); border-radius:12px; border:1px solid var(--border);">
+            <div onclick="toggleGuild()" style="padding:16px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; font-family:'Rajdhani',sans-serif; font-weight:700; letter-spacing:1px;">
+                <span style="color:var(--cyan);">LISTA DE 30 TAGS VIP</span>
+                <span id="dropArrow" style="color:#444; transition:transform 0.3s;">▼</span>
+            </div>
+            <div id="guildDrop" class="drop-content"></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>🗣️ DICIONÁRIO DE CALLS</h3>
+        <div class="news-box"><b class="news-title" style="color:var(--pink);font-size:0.88rem;">FLANQUEAR</b><p>Atacar pelos lados enquanto o time pressiona de frente. Divide atenção do inimigo.</p></div>
+        <div class="news-box"><b class="news-title" style="color:var(--pink);font-size:0.88rem;">HOLDAR SAFE</b><p>Ficar na borda da zona segura eliminando quem vem do gás. Alta eficiência no final.</p></div>
+        <div class="news-box"><b class="news-title" style="color:var(--pink);font-size:0.88rem;">RUSH COORDENADO</b><p>Os 4 avançam simultaneamente no mesmo alvo. Precisa de call claro e timing.</p></div>
+        <div class="news-box"><b class="news-title" style="color:var(--pink);font-size:0.88rem;">ROTACIONAR CEDO</b><p>Mover para a safe antes do gás apertar. Garante posição e evita confrontos em desvantagem.</p></div>
+        <div class="news-box"><b class="news-title" style="color:var(--pink);font-size:0.88rem;">THIRD PARTY</b><p>Atacar dois inimigos que já estão se combatendo. Espere o momento certo para limpar.</p></div>
+    </div>
+</div>
+
+<!-- ====== ABA IA ====== -->
+<div id="ia" class="section">
+
+    <!-- TABS INTERNAS -->
+    <div class="ia-tabs">
+        <div class="ia-tab active" onclick="iaTab('nick-ia', this)">✒️ NICK IA</div>
+        <div class="ia-tab" onclick="iaTab('coach-ia', this)">🏆 COACH</div>
+        <div class="ia-tab" onclick="iaTab('guilda-ia', this)">🛡️ GUILDA IA</div>
+        <div class="ia-tab" onclick="iaTab('chat-ia', this)">💬 CHAT</div>
+    </div>
+
+    <!-- NICK COM IA -->
+    <div id="nick-ia" class="ia-panel active">
+        <div class="card">
+            <h3>✒️ GERADOR DE NICK COM IA</h3>
+            <input type="text" id="aiNickInput" placeholder="Seu nome ou apelido...">
+            <div class="tag-row">
+                <span class="quick-tag" onclick="setStyle('agressivo')">⚔️ Agressivo</span>
+                <span class="quick-tag" onclick="setStyle('misterioso')">🌑 Misterioso</span>
+                <span class="quick-tag" onclick="setStyle('épico')">⚡ Épico</span>
+                <span class="quick-tag" onclick="setStyle('engraçado')">😂 Engraçado</span>
+                <span class="quick-tag" onclick="setStyle('tryhard')">🎯 Tryhard</span>
+            </div>
+            <button class="btn-action" onclick="genNickAI()">🤖 GERAR COM IA</button>
+            <div id="nickAiOutput" class="ai-output" style="display:none;"></div>
+        </div>
+    </div>
+
+    <!-- COACH FF -->
+    <div id="coach-ia" class="ia-panel">
+        <div class="card">
+            <h3>🏆 COACH DE FREE FIRE</h3>
+            <p style="font-size:0.8rem;color:#666;margin:0 0 12px;">Selecione seu perfil:</p>
+            <div class="coach-btn">
+                <div class="coach-opt" onclick="selCoach('rusher', this)">🔥 RUSHER</div>
+                <div class="coach-opt" onclick="selCoach('sniper', this)">🎯 SNIPER</div>
+                <div class="coach-opt" onclick="selCoach('suporte', this)">🛡️ SUPORTE</div>
+                <div class="coach-opt" onclick="selCoach('rotador', this)">🔄 ROTADOR</div>
+            </div>
+            <input type="text" id="coachProb" placeholder="Seu maior problema no jogo... (ex: morro muito no rush)">
+            <button class="btn-action" onclick="askCoach()">🤖 PEDIR ANÁLISE</button>
+            <div id="coachOutput" class="ai-output" style="display:none;"></div>
+        </div>
+    </div>
+
+    <!-- ESTRATÉGIA DE GUILDA -->
+    <div id="guilda-ia" class="ia-panel">
+        <div class="card">
+            <h3>🛡️ ESTRATÉGIA DE GUILDA COM IA</h3>
+            <input type="text" id="guildName" placeholder="Nome da sua guilda...">
+            <select id="guildMode" style="margin-bottom:12px;">
+                <option value="">Escolha a modalidade...</option>
+                <option value="Clash Squad Ranqueado">Clash Squad Ranqueado</option>
+                <option value="Battle Royale Ranqueado">Battle Royale Ranqueado</option>
+                <option value="Torneio interno">Torneio interno</option>
+                <option value="Farm de pontos">Farm de pontos</option>
+            </select>
+            <input type="number" id="guildPlayers" placeholder="Quantos membros ativos?" min="1" max="50">
+            <button class="btn-action" onclick="genGuildStrat()">🤖 GERAR ESTRATÉGIA</button>
+            <div id="guildAiOutput" class="ai-output" style="display:none;"></div>
+        </div>
+    </div>
+
+    <!-- CHAT LIVRE -->
+    <div id="chat-ia" class="ia-panel">
+        <div class="card">
+            <h3>💬 CHAT FF COM IA</h3>
+            <div class="tag-row">
+                <span class="quick-tag" onclick="quickChat('Qual a melhor arma do FF agora?')">Melhor arma?</span>
+                <span class="quick-tag" onclick="quickChat('Como subir de rank rápido?')">Subir rank?</span>
+                <span class="quick-tag" onclick="quickChat('Qual personagem devo usar?')">Personagem?</span>
+            </div>
+            <div class="chat-messages" id="chatBox">
+                <div class="msg ai">Fala! Sou seu assistente Free Fire. Pode perguntar sobre armas, rank, personagens, mapas, estratégias... manda ver! 🎮</div>
+            </div>
+            <div class="chat-input-row">
+                <input type="text" id="chatInput" placeholder="Pergunta sobre FF..." onkeydown="if(event.key==='Enter') sendChat()">
+                <button class="btn-send" id="btnSend" onclick="sendChat()">➤</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ====== NAV ====== -->
+<nav>
+    <div class="nav-link active-nav" onclick="tab('news', this)">
+        <span class="nav-icon">🏠</span>INÍCIO
+    </div>
+    <div class="nav-link" onclick="tab('nicks', this)">
+        <span class="nav-icon">✒️</span>NICKS
+    </div>
+    <div class="nav-link" onclick="tab('sensi', this)">
+        <span class="nav-icon">🎯</span>SENSI
+    </div>
+    <div class="nav-link" onclick="tab('guilda', this)">
+        <span class="nav-icon">🛡️</span>GUILDA
+    </div>
+    <div class="nav-link" onclick="tab('ia', this)">
+        <span class="nav-icon">🤖</span>IA
+    </div>
+</nav>
+
+<script>
+    // NAV
+    function tab(id, el) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active-nav'));
+        el.classList.add('active-nav');
+    }
+
+    // TOAST
+    function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.innerText = msg;
+        t.classList.remove('show');
+        void t.offsetWidth;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    // COPY SEGURO (sem injeção de HTML)
+    function copyText(txt, msg) {
+        navigator.clipboard.writeText(txt).then(() => showToast(msg || 'Copiado!'));
+    }
+
+    function copyRedeem(code) {
+        navigator.clipboard.writeText(code).then(() => {
+            showToast('Código copiado! Abrindo site...');
+            setTimeout(() => window.open('https://reward.ff.garena.com/pt', '_blank'), 800);
+        });
+    }
+
+    // GUILDA DROPDOWN
+    function toggleGuild() {
+        const drop = document.getElementById('guildDrop');
+        const arrow = document.getElementById('dropArrow');
+        drop.classList.toggle('show');
+        arrow.style.transform = drop.classList.contains('show') ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+
+    // GERADOR DE NICK — FIX: usa data-nick para evitar bug de aspas
+    function genNicks() {
+        const v = document.getElementById('nickInput').value.trim();
+        const res = document.getElementById('nickResults');
+        if (!v) { res.innerHTML = ''; return; }
+
+        const styles = [
+            `亗 ${v} 亗`,
+            `꧁${v}꧂`,
+            `⚡ ${v} ⚡`,
+            `× ${v} ×`,
+            `!${v}.xit`,
+            `V L T ${v}`,
+            `( ͡° ͜ʖ ͡°) ${v}`,
+            `ᴠ ᴀ ʟ ${v}`,
+            `【${v}】`,
+            `✦ ${v} ✦`
+        ];
+
+        res.innerHTML = styles.map((s, i) => {
+            return `<div class="list-row">
+                <span class="nick-text">${escHTML(s)}</span>
+                <span class="copy-tag" data-nick="${i}">COPIAR</span>
+            </div>`;
+        }).join('');
+
+        // atribui evento por index para evitar injeção via onclick
+        res.querySelectorAll('.copy-tag').forEach(el => {
+            const idx = parseInt(el.dataset.nick);
+            el.addEventListener('click', () => copyText(styles[idx], 'Nick copiado!'));
+        });
+    }
+
+    function escHTML(str) {
+        return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    // SENSIBILIDADES
+    function loadSensi() {
+        const d = document.getElementById('devSel').value;
+        const db = {
+            ios: { g:'192', rd:'200', x2:'195', x4:'198', dpi:'Padrão', obs:'Ideal para iPhones 12+ e iPads' },
+            sam: { g:'195', rd:'190', x2:'198', x4:'192', dpi:'711', obs:'Testado em Galaxy S21/A54' },
+            xia: { g:'190', rd:'200', x2:'192', x4:'200', dpi:'590', obs:'Poco X3/X5 e Mi 11' },
+            mot: { g:'198', rd:'195', x2:'185', x4:'192', dpi:'600', obs:'Edge 30/40 series' },
+            rog: { g:'185', rd:'188', x2:'190', x4:'185', dpi:'800', obs:'Aproveite a taxa de 165Hz' },
+            red: { g:'193', rd:'197', x2:'190', x4:'195', dpi:'600', obs:'Redmi Note 11/12/13' }
+        };
+        if (d) {
+            const s = db[d];
+            document.getElementById('sensiResult').innerHTML = `
+                <div class="sensi-grid">
+                    <div class="sensi-item"><span>Geral</span><b>${s.g}</b></div>
+                    <div class="sensi-item"><span>Red Dot</span><b>${s.rd}</b></div>
+                    <div class="sensi-item"><span>Mira 2x</span><b>${s.x2}</b></div>
+                    <div class="sensi-item"><span>Mira 4x</span><b>${s.x4}</b></div>
+                    <div class="sensi-item" style="grid-column:span 2; border-color:var(--pink);">
+                        <span>DPI Recomendada</span><b>${s.dpi}</b>
+                    </div>
+                </div>
+                <p style="font-size:0.65rem;color:#444;margin:10px 0 0;font-family:'Share Tech Mono',monospace;">ℹ️ ${s.obs}</p>
+            `;
+        }
+    }
+
+    // META ARMAS (dados reais Garena 2026)
+    const metaData = [
+        { name: 'M1014', pct: 92 },
+        { name: 'MP40', pct: 87 },
+        { name: 'AWM', pct: 81 },
+        { name: 'SCAR', pct: 75 },
+        { name: 'M60', pct: 68 },
+    ];
+
+    document.getElementById('metaArmas').innerHTML = metaData.map((w, i) => `
+        <div class="weapon-row">
+            <div class="weapon-rank">#${i+1}</div>
+            <div class="weapon-bar-wrap">
+                <div class="weapon-name">${w.name}</div>
+                <div class="weapon-bar" style="width:${w.pct}%"></div>
+                <div class="weapon-pct">${w.pct}% uso no BR</div>
+            </div>
+        </div>
+    `).join('');
+
+    // TAGS VIP GUILDA
+    const tags = [
+        "V L T ㅤ亗","ZN 亗","FX ☯","ᴛᴏxɪᴄ","ɢᴏᴅ ϟ","ʀᴜsʜ ⚓","ᴠɪᴘ ⚡","K1NG 👑","VAPO ","SQUAD ×",
+        "精英 ⛩️","KILL ☠️","ACE ♠️","ZERO Ø","MAX 🔥","TOP ⭐","TEAM 団","FF 🎮","PRO 🥇","EZ ✔️",
+        "DARK 🌑","BOLD 💎","LUCK 🍀","WOLF 🐺","BULL 🐂","M1 🔫","BOOYAH 🏆","SAFE 🛡️","DROP 📦","MVP 🎖️"
+    ];
+
+    const guildDrop = document.getElementById('guildDrop');
+    guildDrop.innerHTML = tags.map((t, i) => `
+        <div class="list-row">
+            <span class="nick-text">${escHTML(t)}</span>
+            <span class="copy-tag" data-idx="${i}">COPIAR</span>
+        </div>
+    `).join('');
+
+
+    // ====== IA FUNCTIONS ======
+
+    const GROQ_KEY = 'COLE_SUA_CHAVE_GROQ_AQUI';
+    const API_URL = 'https://api.groq.com/openai/v1/chat/completions';
+
+    async function callClaude(systemPrompt, userMsg, outputEl) {
+        outputEl.style.display = 'block';
+        outputEl.className = 'ai-output loading';
+        outputEl.textContent = '⚡ IA processando...';
+        try {
+            const res = await fetch(API_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${GROQ_KEY}`
+                },
+                body: JSON.stringify({
+                    model: 'llama3-8b-8192',
+                    max_tokens: 1000,
+                    temperature: 0.9,
+                    messages: [
+                        { role: 'system', content: systemPrompt },
+                        { role: 'user', content: userMsg }
+                    ]
+                })
+            });
+            const data = await res.json();
+            const text = data?.choices?.[0]?.message?.content || 'Erro na resposta.';
+            outputEl.className = 'ai-output';
+            outputEl.innerHTML = text.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+        } catch(e) {
+            outputEl.className = 'ai-output';
+            outputEl.textContent = '❌ Erro de conexão. Tente novamente.';
+        }
+    }
+
+    // TABS IA
+    function iaTab(id, el) {
+        document.querySelectorAll('.ia-panel').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.ia-tab').forEach(t => t.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        el.classList.add('active');
+    }
+
+    // NICK IA
+    let nickStyle = 'épico';
+    function setStyle(s) {
+        nickStyle = s;
+        document.querySelectorAll('.quick-tag').forEach(t => {
+            t.style.background = t.textContent.includes(s) ? 'rgba(0,243,255,0.2)' : '';
+            t.style.borderColor = t.textContent.includes(s) ? 'var(--cyan)' : '';
+        });
+    }
+
+    function genNickAI() {
+        const nome = document.getElementById('aiNickInput').value.trim();
+        if (!nome) { showToast('Digite um nome primeiro!'); return; }
+        const sys = `Você é um especialista em nomes de jogadores de Free Fire. Gere nicks criativos e únicos usando símbolos especiais, caracteres unicode e estilo gamer. Responda APENAS com a lista de nicks, sem explicações. Formato: um nick por linha, máximo 8 nicks.`;
+        const msg = `Crie 8 nicks estilo "${nickStyle}" para o jogador chamado "${nome}". Use símbolos como ꧁꧂ 亗 ⚡ ×͜× ᴠ ᴀ ʟ 【】 e variações criativas do nome.`;
+        callClaude(sys, msg, document.getElementById('nickAiOutput'));
+    }
+
+    // COACH
+    let coachPerfil = '';
+    function selCoach(tipo, el) {
+        coachPerfil = tipo;
+        document.querySelectorAll('.coach-opt').forEach(o => o.classList.remove('sel'));
+        el.classList.add('sel');
+    }
+
+    function askCoach() {
+        const prob = document.getElementById('coachProb').value.trim();
+        if (!coachPerfil) { showToast('Selecione seu perfil!'); return; }
+        const sys = `Você é um coach profissional de Free Fire. Dê análises objetivas, dicas práticas e estratégias reais. Use linguagem gamer brasileira. Seja direto e útil. Formate com **negrito** para os pontos principais.`;
+        const msg = `Perfil do jogador: ${coachPerfil}. Problema: "${prob || 'dicas gerais para melhorar'}". Faça uma análise completa com pelo menos 3 dicas específicas para esse perfil.`;
+        callClaude(sys, msg, document.getElementById('coachOutput'));
+    }
+
+    // GUILDA IA
+    function genGuildStrat() {
+        const nome = document.getElementById('guildName').value.trim() || 'minha guilda';
+        const modo = document.getElementById('guildMode').value;
+        const membros = document.getElementById('guildPlayers').value || '10';
+        if (!modo) { showToast('Selecione a modalidade!'); return; }
+        const sys = `Você é um estrategista de guildas de Free Fire. Crie estratégias detalhadas, escalações e planos de ação. Use **negrito** para títulos. Seja específico e prático.`;
+        const msg = `Crie uma estratégia completa para a guilda "${nome}" com ${membros} membros ativos, focada em: ${modo}. Inclua: escalação de funções, rotina de treinos, chamadas de comunicação e meta para o próximo mês.`;
+        callClaude(sys, msg, document.getElementById('guildAiOutput'));
+    }
+
+    // CHAT
+    const chatHistory = [];
+
+    async function sendChat() {
+        const input = document.getElementById('chatInput');
+        const msg = input.value.trim();
+        if (!msg) return;
+        input.value = '';
+        addMsg(msg, 'user');
+        chatHistory.push({ role: 'user', content: msg });
+        document.getElementById('btnSend').disabled = true;
+
+        const typingEl = document.createElement('div');
+        typingEl.className = 'msg ai';
+        typingEl.textContent = '⚡ digitando...';
+        const box = document.getElementById('chatBox');
+        box.appendChild(typingEl);
+        box.scrollTop = box.scrollHeight;
+
+        try {
+            const res = await fetch(API_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${GROQ_KEY}`
+                },
+                body: JSON.stringify({
+                    model: 'llama3-8b-8192',
+                    max_tokens: 1000,
+                    temperature: 0.9,
+                    messages: [
+                        { role: 'system', content: 'Você é um assistente especialista em Free Fire. Responda em português brasileiro, de forma direta e útil. Use linguagem gamer. Máximo 3 parágrafos curtos por resposta.' },
+                        ...chatHistory
+                    ]
+                })
+            });
+            const data = await res.json();
+            const text = data?.choices?.[0]?.message?.content || 'Erro na resposta.';
+            chatHistory.push({ role: 'assistant', content: text });
+            typingEl.innerHTML = text.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+        } catch (e) {
+            typingEl.textContent = '❌ Erro de conexão.';
+        }
+
+        document.getElementById('btnSend').disabled = false;
+        box.scrollTop = box.scrollHeight;
+    }
+
+    function addMsg(text, role) {
+        const box = document.getElementById('chatBox');
+        const el = document.createElement('div');
+        el.className = `msg ${role}`;
+        el.textContent = text;
+        box.appendChild(el);
+        box.scrollTop = box.scrollHeight;
+    }
+
+    function quickChat(msg) {
+        document.getElementById('chatInput').value = msg;
+        sendChat();
+        iaTab('chat-ia', document.querySelectorAll('.ia-tab')[3]);
+    }
+
+</script>
+</body>
+</html>
